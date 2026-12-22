@@ -1,0 +1,3 @@
+export default function Placeholder({ title, description }) {
+  return <section className="page-heading"><div><p className="eyebrow">WEGROW WORKSPACE</p><h1>{title}</h1><p className="muted">{description}</p></div><div className="empty-panel"><div className="empty-icon">✦</div><h3>{title} workspace</h3><p>This module is scaffolded and will be implemented in the next development phase.</p></div></section>
+}

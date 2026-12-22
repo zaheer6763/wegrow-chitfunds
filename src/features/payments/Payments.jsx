@@ -1,0 +1,8 @@
+import { Download, Search } from 'lucide-react'
+import { useState } from 'react'
+import { payments } from '../../data/mockData'
+export default function Payments() {
+  const [query, setQuery] = useState('')
+  const rows = payments.filter(p => p.member.toLowerCase().includes(query.toLowerCase()) || p.id.toLowerCase().includes(query.toLowerCase()))
+  return <div className="dashboard"><div className="page-heading heading-row"><div><p className="eyebrow">FINANCIAL ACTIVITY</p><h1>Payments</h1><p className="muted">Review sample installment records and payment statuses.</p></div><button className="btn btn-secondary"><Download size={16}/> Export report</button></div><div className="panel transactions-panel"><div className="toolbar"><div className="input-search"><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search member or transaction"/></div></div><div className="table-scroll"><table><thead><tr><th>TRANSACTION</th><th>MEMBER</th><th>CHIT GROUP</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody>{rows.map(p => <tr key={p.id}><td className="transaction-id">{p.id}</td><td><b>{p.member}</b></td><td>{p.group}</td><td>{p.date}</td><td className="amount">₹{p.amount.toLocaleString('en-IN')}</td><td><span className={`status ${p.status === 'Paid' ? 'status-paid' : p.status === 'Partial' ? 'status-pending' : 'status-overdue'}`}>{p.status}</span></td></tr>)}</tbody></table></div></div><p className="footer-note">All records are simulated sample data. No payment has been collected.</p></div>
+}
